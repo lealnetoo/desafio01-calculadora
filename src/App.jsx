@@ -17,11 +17,20 @@ const App = () => {
       setFirstNumber(currentNumber);
       setCurrentNumber('0');
       setOperation('+');
-    }else {
-      const sum = Number(firstNumber) + Number(currentNumber);
-      setCurrentNumber(String(sum));
-      setFirstNumber('0');
-      setOperation('');
+    } else {
+      // REGRA DE OURO: Use a 'operation' que já estava guardada para calcular
+      let result;
+      if (operation === '+') {
+          result = Number(firstNumber) + Number(currentNumber);
+      } else if (operation === '-') {
+          result = Number(firstNumber) - Number(currentNumber);
+      } else {
+          result = Number(currentNumber);
+      }
+
+      setFirstNumber(String(result));
+      setCurrentNumber('0');
+      setOperation('+'); // Agora sim, define que a PRÓXIMA será soma
     }
   }
 
@@ -30,26 +39,41 @@ const App = () => {
       setFirstNumber(currentNumber);
       setCurrentNumber('0');
       setOperation('-');
-    }else {
-      const sum = Number(firstNumber) - Number(currentNumber);
-      setCurrentNumber(String(sum));
-      setFirstNumber('0');
-      setOperation('');
+    } else {
+      // Resolve o que estava pendente antes
+      let result;
+      if (operation === '+') {
+          result = Number(firstNumber) + Number(currentNumber);
+      } else if (operation === '-') {
+          result = Number(firstNumber) - Number(currentNumber);
+      } else {
+          result = Number(currentNumber);
+      }
+
+      setFirstNumber(String(result));
+      setCurrentNumber('0');
+      setOperation('-'); // Agora sim, define que a PRÓXIMA será subtração
     }
   }
 
   const handleEquals = () => {
-    if(firstNumber !== '0' && operation !== '' && currentNumber !== '0') {
+    if(operation !== '' && firstNumber !== '0') {
+      let result = 0;
       switch (operation) {
         case '+':
-          handleSumNumbers();
+          result = Number(firstNumber) + Number(currentNumber);
+          // handleSumNumbers();
           break;
         case '-':
-          handleMinusNumbers();
+          result = Number(firstNumber) - Number(currentNumber);
+          // handleMinusNumbers();
           break;
         default:
           break;
       }
+      setCurrentNumber(String(result));
+      setFirstNumber('0');
+      setOperation('');
     }
   }
 
